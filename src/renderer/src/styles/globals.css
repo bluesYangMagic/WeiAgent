@@ -1,0 +1,289 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import 'tailwindcss';
+
+@theme {
+  /* VS Code Dark Modern 中性灰阶；强调色（primary/accent/cyan/...）保持不变。 */
+  --color-void: #1f1f1f;
+  --color-surface-0: #181818;
+  --color-surface-1: #202020;
+  --color-surface-2: #2a2d2e;
+  --color-field: #313131;
+  --color-border: #2b2b2b;
+  --color-border-strong: #3c3c3c;
+
+  --color-primary: #6699ff;
+  --color-accent: #b266e0;
+  --color-cyan: #66ddff;
+  --color-success: #7aed7a;
+  --color-warning: #e8993a;
+  --color-danger: #ff6688;
+
+  --color-text-primary: #cccccc;
+  --color-text-secondary: #bdbdbd;
+  --color-text-muted: #a8a8a8;
+  /* 小号 accent 文字的提亮版本；按钮渐变仍使用 accent 原值。 */
+  --color-accent-text: #c9a0ff;
+
+  --font-sans:
+    'Inter Variable', 'Inter', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei',
+    sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* 代码块/编辑器配色；语法 token 在 @layer components 中复用。 */
+  --color-code-bg: #1f1f1f;
+  --color-code-header: #181818;
+  --color-code-border: #2b2b2b;
+  --color-code-gutter: #1f1f1f;
+  --color-code-gutter-text: #858585;
+  --color-code-text: #d4d4d4;
+  --color-code-comment: #6a9955;
+
+  --shadow-neon: 0 0 0 1px rgb(255 255 255 / 0.06), 0 12px 40px -18px rgb(0 0 0 / 0.8);
+  --shadow-neon-cyan: 0 0 24px -8px rgb(0 0 0 / 0.6);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  /* 让原生 select 弹层、滚动条与表单控件使用深色系统渲染。 */
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    overflow: hidden;
+    background-color: var(--color-void);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  ::selection {
+    background: #264f78;
+    color: #ffffff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #6e6e6e;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #797979;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #1f1f1f;
+  }
+
+  :focus-visible {
+    outline: 1px solid rgb(102 221 255 / 0.7);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: rgb(32 32 32 / 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--color-border);
+  }
+
+  .glass-panel-solid {
+    background: rgb(31 31 31 / 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--color-border);
+  }
+
+  .app-atmosphere {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 50% at 12% -10%, rgb(255 255 255 / 0.025), transparent 62%),
+      radial-gradient(48% 42% at 92% 4%, rgb(102 153 255 / 0.03), transparent 66%),
+      radial-gradient(50% 45% at 50% 108%, rgb(255 255 255 / 0.015), transparent 70%);
+  }
+
+  .app-grid {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.02) 1px, transparent 1px);
+    background-size: 52px 52px;
+    mask-image: radial-gradient(circle at 50% 12%, #000 12%, transparent 72%);
+    -webkit-mask-image: radial-gradient(circle at 50% 12%, #000 12%, transparent 72%);
+  }
+
+  .neon-text {
+    text-shadow: 0 0 12px rgb(102 221 255 / 0.2);
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* highlight.js token 配色（VS Code Dark+ 风格）；注释用明显不同的绿色。 */
+  .hljs-comment,
+  .hljs-quote {
+    color: var(--color-code-comment);
+    font-style: italic;
+  }
+
+  .hljs-keyword,
+  .hljs-selector-tag,
+  .hljs-subst {
+    color: #c586c0;
+  }
+
+  .hljs-string,
+  .hljs-attr,
+  .hljs-template-tag,
+  .hljs-template-variable,
+  .hljs-addition {
+    color: #ce9178;
+  }
+
+  .hljs-number,
+  .hljs-literal,
+  .hljs-variable.constant_ {
+    color: #b5cea8;
+  }
+
+  .hljs-title,
+  .hljs-section,
+  .hljs-title.function_ {
+    color: #dcdcaa;
+  }
+
+  .hljs-built_in,
+  .hljs-type,
+  .hljs-class .hljs-title {
+    color: #4ec9b0;
+  }
+
+  .hljs-variable,
+  .hljs-params,
+  .hljs-property {
+    color: #9cdcfe;
+  }
+
+  .hljs-tag,
+  .hljs-name,
+  .hljs-meta,
+  .hljs-doctag {
+    color: #569cd6;
+  }
+
+  .hljs-attribute {
+    color: #9cdcfe;
+  }
+
+  .hljs-regexp {
+    color: #d16969;
+  }
+
+  .hljs-deletion {
+    color: #f48771;
+  }
+
+  .hljs-emphasis {
+    font-style: italic;
+  }
+
+  .hljs-strong {
+    font-weight: 600;
+  }
+}
+
+@keyframes led-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 currentColor;
+  }
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 0 4px rgb(255 255 255 / 0);
+  }
+}
+
+@keyframes cursor-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer-line {
+  0% {
+    transform: translateX(-40%);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateX(140%);
+    opacity: 0;
+  }
+}
+
+.animate-rise-in {
+  animation: rise-in 220ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

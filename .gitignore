@@ -1,0 +1,46 @@
+node_modules/
+out/
+dist/
+release/
+.npm-cache/
+.vite/
+*.log
+*.tsbuildinfo
+
+# Build outputs fetched/generated locally
+build/sidecar/
+build/pyinstaller-work/
+build/pyinstaller-dist/
+resources/bin/ffmpeg/ffmpeg
+resources/bin/ffmpeg/ffprobe
+resources/bin/ffmpeg/ffmpeg.exe
+resources/bin/ffmpeg/ffprobe.exe
+
+# Python
+server/.venv/
+server/data/
+server/**/__pycache__/
+server/**/*.pyc
+server/build/
+server/dist/
+server/*.spec.bak
+
+# Runtime data / secrets
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Test artifacts
+test-results/
+playwright-report/
+coverage/

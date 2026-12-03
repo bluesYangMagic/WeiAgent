@@ -1,0 +1,73 @@
+appId: com.weiagent.app
+productName: WeiAgent
+copyright: Copyright © 2026 WeiAgent
+directories:
+  output: release
+  buildResources: build
+
+# GitHub release downloads are unreliable on some networks; npm's
+# electron_mirror also covers `npm install`, this covers electron-builder.
+electronDownload:
+  mirror: https://npmmirror.com/mirrors/electron/
+
+files:
+  - out/**/*
+  - package.json
+  - "!**/*.map"
+
+asar: true
+
+extraResources:
+  - from: build/sidecar
+    to: sidecar
+  - from: resources/bin/ffmpeg
+    to: bin/ffmpeg
+
+afterPack: build/afterPack.cjs
+
+mac:
+  category: public.app-category.productivity
+  icon: build/icon.icns
+  target:
+    - target: dmg
+      arch: [x64]
+    - target: zip
+      arch: [x64]
+  identity: null
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  artifactName: ${productName}-${version}-${arch}.${ext}
+
+dmg:
+  title: ${productName} ${version}
+  contents:
+    - x: 140
+      y: 220
+    - x: 400
+      y: 220
+      type: link
+      path: /Applications
+
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  artifactName: ${productName}-${version}-${arch}-setup.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: WeiAgent
+  deleteAppDataOnUninstall: false
+
+portable:
+  artifactName: ${productName}-${version}-portable.${ext}

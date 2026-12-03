@@ -1,0 +1,14 @@
+fastapi>=0.136
+uvicorn[standard]>=0.45
+pydantic>=2.13
+pydantic-settings>=2.16
+sqlalchemy>=2.0
+python-multipart>=0.0.20
+httpx>=0.28
+cryptography>=46.0
+pillow>=12.1
+pypdf>=6.21
+python-docx>=1.2
+openpyxl>=3.1
+python-pptx>=1.0
+xlrd>=2.0.1
